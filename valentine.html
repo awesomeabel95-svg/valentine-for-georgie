@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe4ec 0%, #ffb6c1 50%, #ffc0cb 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .question {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Bubu and Dudu Container */
+        .characters {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 40px;
+            min-height: 250px;
+            position: relative;
+        }
+
+        /* ==================== */
+        /* BUBU - Brown Bear (More Realistic) */
+        /* ==================== */
+        .bubu {
+            position: relative;
+            animation: bubuBounce 2s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes bubuBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-2deg); }
+            75% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .bubu .body {
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(180deg, #8B6914 0%, #A0522D 50%, #8B4513 100%);
+            border-radius: 50% 50% 48% 48%;
+            position: relative;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), inset 5px 5px 15px rgba(255,255,255,0.1);
+        }
+
+        .bubu .head {
+            width: 140px;
+            height: 130px;
+            background: linear-gradient(145deg, #D2691E 0%, #CD853F 30%, #A0522D 70%, #8B4513 100%);
+            border-radius: 50% 50% 47% 47%;
+            position: absolute;
+            top: -110px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 
+                inset -15px -10px 30px rgba(0,0,0,0.15),
+                inset 10px 10px 20px rgba(255,255,255,0.1),
+                0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Bubu Ears */
+        .bubu .ear {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #A0522D 0%, #8B4513 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: -15px;
+            box-shadow: 
+                inset -3px -3px 8px rgba(0,0,0,0.2),
+                inset 2px 2px 5px rgba(255,255,255,0.1);
+        }
+
+        .bubu .ear.left { left: 5px; }
+        .bubu .ear.right { right: 5px; }
+
+        .bubu .ear-inner {
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(145deg, #DEB887 0%, #D2B48C 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Bubu Face/Muzzle */
+        .bubu .muzzle {
+            width: 90px;
+            height: 70px;
+            background: linear-gradient(180deg, #F5DEB3 0%, #DEB887 50%, #D2B48C 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Bubu Eyes */
+        .bubu .eye {
+            width: 22px;
+            height: 26px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #000000 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .bubu .eye.left { left: 30px; }
+        .bubu .eye.right { right: 30px; }
+
+        .bubu .eye-white {
+            width: 8px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+        }
+
+        .bubu .eye-white.small {
+            width: 4px;
+            height: 5px;
+            top: 14px;
+            left: 10px;
+        }
+
+        /* Bubu Eyebrows */
+        .bubu .eyebrow {
+            width: 25px;
+            height: 8px;
+            background: #5D4037;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+        }
+
+        .bubu .eyebrow.left { 
+            left: 28px;
+            transform: rotate(-10deg);
+        }
+        .bubu .eyebrow.right { 
+            right: 28px;
+            transform: rotate(10deg);
+        }
+
+        /* Bubu Nose */
+        .bubu .nose {
+            width: 25px;
+            height: 18px;
+            background: linear-gradient(180deg, #4a3728 0%, #2d1f14 100%);
+            border-radius: 50% 50% 50% 50%;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .bubu .nose-shine {
+            width: 8px;
+            height: 5px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 5px;
+        }
+
+        /* Bubu Mouth */
+        .bubu .mouth {
+            position: absolute;
+            top: 38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+        }
+
+        .bubu .mouth-line {
+            width: 2px;
+            height: 10px;
+            background: #4a3728;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .bubu .mouth-curve {
+            width: 15px;
+            height: 10px;
+            border: 2px solid #4a3728;
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            position: absolute;
+            top: 8px;
+        }
+
+        .bubu .mouth-curve.left {
+            left: 0;
+        }
+
+        .bubu .mouth-curve.right {
+            right: 0;
+        }
+
+        /* Bubu Blush */
+        .bubu .blush {
+            width: 25px;
+            height: 12px;
+            background: radial-gradient(ellipse, #FFB6C1 0%, rgba(255,182,193,0) 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            opacity: 0.8;
+        }
+
+        .bubu .blush.left { left: 15px; }
+        .bubu .blush.right { right: 15px; }
+
+        /* Bubu Arms */
+        .bubu .arm {
+            width: 35px;
+            height: 60px;
+            background: linear-gradient(90deg, #A0522D 0%, #8B4513 100%);
+            border-radius: 20px;
+            position: absolute;
+            top: 10px;
+            box-shadow: inset -3px 0 8px rgba(0,0,0,0.2);
+        }
+
+        .bubu .arm.left {
+            left: -15px;
+            transform: rotate(20deg);
+        }
+
+        .bubu .arm.right {
+            right: -15px;
+            transform: rotate(-20deg);
+        }
+
+        /* Bubu Feet */
+        .bubu .foot {
+            width: 40px;
+            height: 25px;
+            background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+        }
+
+        .bubu .foot.left { left: 10px; }
+        .bubu .foot.right { right: 10px; }
+
+        /* ==================== */
+        /* DUDU - Grey/Blue Panda Bear */
+        /* ==================== */
+        .dudu {
+            position: relative;
+            animation: duduBounce 2s ease-in-out infinite;
+            animation-delay: 0.5s;
+            transform-origin: bottom center;
+        }
+
+        @keyframes duduBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(2deg); }
+            75% { transform: translateY(-5px) rotate(-2deg); }
+        }
+
+        .dudu .body {
+            width: 110px;
+            height: 90px;
+            background: linear-gradient(180deg, #B8C5D0 0%, #9BA8B4 50%, #7A8A98 100%);
+            border-radius: 50% 50% 48% 48%;
+            position: relative;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), inset 5px 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .dudu .head {
+            width: 130px;
+            height: 120px;
+            background: linear-gradient(145deg, #D0D8E0 0%, #B8C5D0 30%, #9BA8B4 70%, #8495A3 100%);
+            border-radius: 50% 50% 47% 47%;
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 
+                inset -15px -10px 30px rgba(0,0,0,0.1),
+                inset 10px 10px 20px rgba(255,255,255,0.2),
+                0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Dudu Ears */
+        .dudu .ear {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #6B7B8A 0%, #566573 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: -12px;
+            box-shadow: inset -3px -3px 8px rgba(0,0,0,0.2);
+        }
+
+        .dudu .ear.left { left: 8px; }
+        .dudu .ear.right { right: 8px; }
+
+        .dudu .ear-inner {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(145deg, #FFB6C1 0%, #FF99AA 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Dudu Face/Muzzle */
+        .dudu .muzzle {
+            width: 85px;
+            height: 65px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 50%, #E8E8E8 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Dudu Eye Patches */
+        .dudu .eye-patch {
+            width: 35px;
+            height: 30px;
+            background: linear-gradient(145deg, #566573 0%, #3D4A54 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 28px;
+        }
+
+        .dudu .eye-patch.left { 
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+        .dudu .eye-patch.right { 
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        /* Dudu Eyes */
+        .dudu .eye {
+            width: 18px;
+            height: 22px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #000000 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 32px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .dudu .eye.left { left: 28px; }
+        .dudu .eye.right { right: 28px; }
+
+        .dudu .eye-white {
+            width: 7px;
+            height: 9px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        .dudu .eye-white.small {
+            width: 3px;
+            height: 4px;
+            top: 12px;
+            left: 8px;
+        }
+
+        /* Dudu Nose */
+        .dudu .nose {
+            width: 22px;
+            height: 16px;
+            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .dudu .nose-shine {
+            width: 7px;
+            height: 4px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 4px;
+        }
+
+        /* Dudu Mouth */
+        .dudu .mouth {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 14px;
+        }
+
+        .dudu .mouth-line {
+            width: 2px;
+            height: 8px;
+            background: #3a3a3a;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .dudu .mouth-curve {
+            width: 14px;
+            height: 8px;
+            border: 2px solid #3a3a3a;
+            border-top: none;
+            border-radius: 0 0 14px 14px;
+            position: absolute;
+            top: 6px;
+        }
+
+        .dudu .mouth-curve.left { left: 0; }
+        .dudu .mouth-curve.right { right: 0; }
+
+        /* Dudu Blush */
+        .dudu .blush {
+            width: 22px;
+            height: 10px;
+            background: radial-gradient(ellipse, #FFB6C1 0%, rgba(255,182,193,0) 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 48px;
+            opacity: 0.8;
+        }
+
+        .dudu .blush.left { left: 12px; }
+        .dudu .blush.right { right: 12px; }
+
+        /* Dudu Arms */
+        .dudu .arm {
+            width: 30px;
+            height: 55px;
+            background: linear-gradient(90deg, #6B7B8A 0%, #566573 100%);
+            border-radius: 18px;
+            position: absolute;
+            top: 8px;
+            box-shadow: inset -3px 0 8px rgba(0,0,0,0.2);
+        }
+
+        .dudu .arm.left {
+            left: -12px;
+            transform: rotate(25deg);
+        }
+
+        .dudu .arm.right {
+            right: -12px;
+            transform: rotate(-25deg);
+        }
+
+        /* Dudu Feet */
+        .dudu .foot {
+            width: 35px;
+            height: 22px;
+            background: linear-gradient(180deg, #566573 0%, #3D4A54 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -8px;
+        }
+
+        .dudu .foot.left { left: 8px; }
+        .dudu .foot.right { right: 8px; }
+
+        /* ==================== */
+        /* SHARED ELEMENTS */
+        /* ==================== */
+
+        /* Heart between characters */
+        .love-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            font-size: 2.5rem;
+            animation: heartFloat 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { 
+                transform: translate(-50%, -100%) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255,105,180,0.5));
+            }
+            50% { 
+                transform: translate(-50%, -120%) scale(1.2);
+                filter: drop-shadow(0 0 20px rgba(255,105,180,0.8));
+            }
+        }
+
+        /* Activity Text */
+        .activity {
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            min-height: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Items that appear */
+        .item {
+            position: absolute;
+            font-size: 2rem;
+            display: none;
+            animation: itemPop 0.5s ease;
+            z-index: 20;
+        }
+
+        @keyframes itemPop {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .bubu .item {
+            top: -140px;
+            right: -10px;
+        }
+
+        .dudu .item {
+            top: -130px;
+            left: -10px;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            min-height: 80px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(145deg, #ff6b9d 0%, #d63384 100%);
+            color: white;
+            animation: yesGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes yesGlow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(214,51,132,0.4); }
+            50% { box-shadow: 0 4px 25px rgba(214,51,132,0.8), 0 0 40px rgba(255,105,180,0.4); }
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(214, 51, 132, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(145deg, #adb5bd 0%, #6c757d 100%);
+            color: white;
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        /* Floating Hearts Background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Progress Hearts */
+        .progress {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .progress-heart {
+            font-size: 1.5rem;
+            opacity: 0.3;
+            transition: all 0.5s ease;
+        }
+
+        .progress-heart.active {
+            opacity: 1;
+            transform: scale(1.3);
+            animation: heartBeat 0.5s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1.3); }
+            50% { transform: scale(1.6); }
+        }
+
+        /* Celebration Popup */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,182,193,0.98) 0%, rgba(255,105,180,0.95) 100%);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 1s ease;
+        }
+
+        .celebration.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration-content {
+            text-align: center;
+            animation: zoomIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 20px;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0) rotate(-10deg); }
+            to { transform: scale(1) rotate(0deg); }
+        }
+
+        .celebration h1 {
+            font-size: 3.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            animation: celebrateText 1s ease infinite;
+        }
+
+        @keyframes celebrateText {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .celebration h2 {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 30px;
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+            50% { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493, 0 0 60px #ff1493; }
+        }
+
+        .roses {
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+
+        /* Main Love Message */
+        .love-message {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                4px 4px 0px #d63384,
+                6px 6px 0px rgba(0,0,0,0.2),
+                0 0 30px rgba(255,255,255,0.8);
+            margin: 40px 0;
+            animation: loveMessagePulse 1.5s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes loveMessagePulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 
+                    4px 4px 0px #d63384,
+                    6px 6px 0px rgba(0,0,0,0.2),
+                    0 0 30px rgba(255,255,255,0.8);
+            }
+            50% { 
+                transform: scale(1.05);
+                text-shadow: 
+                    4px 4px 0px #d63384,
+                    6px 6px 0px rgba(0,0,0,0.2),
+                    0 0 50px rgba(255,255,255,1),
+                    0 0 80px rgba(255,105,180,0.8);
+            }
+        }
+
+        .georgie-name {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ff1493;
+            text-shadow: 
+                3px 3px 0px #fff,
+                5px 5px 0px rgba(0,0,0,0.2),
+                0 0 40px rgba(255,20,147,0.8);
+            margin: 20px 0;
+            animation: georgiePulse 2s ease-in-out infinite;
+            letter-spacing: 5px;
+        }
+
+        @keyframes georgiePulse {
+            0%, 100% { 
+                transform: scale(1) rotate(-1deg);
+            }
+            50% { 
+                transform: scale(1.08) rotate(1deg);
+            }
+        }
+
+        /* Corner Characters */
+        .corner-characters {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            z-index: 1002;
+            transform: scale(0.6);
+            transform-origin: bottom right;
+            animation: cornerBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes cornerBounce {
+            0%, 100% { transform: scale(0.6) translateY(0); }
+            50% { transform: scale(0.6) translateY(-10px); }
+        }
+
+        .corner-characters .bubu,
+        .corner-characters .dudu {
+            animation: none;
+        }
+
+        .corner-heart {
+            font-size: 2rem;
+            animation: cornerHeartBeat 1s ease infinite;
+        }
+
+        @keyframes cornerHeartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .flower-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hugging animation */
+        .characters.hugging .bubu {
+            animation: none;
+            transform: translateX(25px) rotate(-8deg);
+            transition: transform 0.5s ease;
+        }
+
+        .characters.hugging .dudu {
+            animation: none;
+            transform: translateX(-25px) rotate(8deg);
+            transition: transform 0.5s ease;
+        }
+
+        .characters.hugging .bubu .arm.right {
+            transform: rotate(-60deg) translateY(-10px);
+            transition: transform 0.5s ease;
+        }
+
+        .characters.hugging .dudu .arm.left {
+            transform: rotate(60deg) translateY(-10px);
+            transition: transform 0.5s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .characters {
+                gap: 15px;
+                transform: scale(0.8);
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .celebration h1 {
+                font-size: 2rem;
+            }
+            
+            .celebration h2 {
+                font-size: 1.8rem;
+            }
+            
+            .love-message {
+                font-size: 2.5rem;
+            }
+            
+            .georgie-name {
+                font-size: 3rem;
+            }
+            
+            .corner-characters {
+                transform: scale(0.4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container">
+        <h1 class="question" id="question">Will You Be My Valentine? 💕</h1>
+        
+        <div class="characters" id="characters">
+            <!-- Bubu (Brown Bear) - More Realistic -->
+            <div class="bubu" id="bubu">
+                <div class="head">
+                    <div class="ear left"><div class="ear-inner"></div></div>
+                    <div class="ear right"><div class="ear-inner"></div></div>
+                    <div class="eyebrow left"></div>
+                    <div class="eyebrow right"></div>
+                    <div class="eye left">
+                        <div class="eye-white"></div>
+                        <div class="eye-white small"></div>
+                    </div>
+                    <div class="eye right">
+                        <div class="eye-white"></div>
+                        <div class="eye-white small"></div>
+                    </div>
+                    <div class="muzzle">
+                        <div class="nose">
+                            <div class="nose-shine"></div>
+                        </div>
+                        <div class="mouth">
+                            <div class="mouth-line"></div>
+                            <div class="mouth-curve left"></div>
+                            <div class="mouth-curve right"></div>
+                        </div>
+                    </div>
+                    <div class="blush left"></div>
+                    <div class="blush right"></div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                    <div class="foot left"></div>
+                    <div class="foot right"></div>
+                </div>
+                <div class="item" id="bubuItem">🌹</div>
+            </div>
+
+            <div class="love-heart" id="loveHeart">💗</div>
+
+            <!-- Dudu (Grey Panda Bear) -->
+            <div class="dudu" id="dudu">
+                <div class="head">
+                    <div class="ear left"><div class="ear-inner"></div></div>
+                    <div class="ear right"><div class="ear-inner"></div></div>
+                    <div class="eye-patch left"></div>
+                    <div class="eye-patch right"></div>
+                    <div class="eye left">
+                        <div class="eye-white"></div>
+                        <div class="eye-white small"></div>
+                    </div>
+                    <div class="eye right">
+                        <div class="eye-white"></div>
+                        <div class="eye-white small"></div>
+                    </div>
+                    <div class="muzzle">
+                        <div class="nose">
+                            <div class="nose-shine"></div>
+                        </div>
+                        <div class="mouth">
+                            <div class="mouth-line"></div>
+                            <div class="mouth-curve left"></div>
+                            <div class="mouth-curve right"></div>
+                        </div>
+                    </div>
+                    <div class="blush left"></div>
+                    <div class="blush right"></div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                    <div class="foot left"></div>
+                    <div class="foot right"></div>
+                </div>
+                <div class="item" id="duduItem">💐</div>
+            </div>
+        </div>
+
+        <p class="activity" id="activity">Bubu & Dudu are waiting for your answer... 🥺</p>
+
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Yes! 💕</button>
+            <button class="btn btn-no" id="noBtn" onclick="handleNo()" onmouseover="handleNo()">No</button>
+        </div>
+
+        <div class="progress" id="progress">
+            <span class="progress-heart">💖</span>
+            <span class="progress-heart">💖</span>
+            <span class="progress-heart">💖</span>
+            <span class="progress-heart">💖</span>
+            <span class="progress-heart">💖</span>
+        </div>
+    </div>
+
+    <!-- Celebration Popup -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="roses">🌹💐🌷🌺💐🌹</div>
+            <h1>🎉 SHE SAID YES! 🎉</h1>
+            <h2>✨ Abel's Lady ✨</h2>
+            
+            <!-- Main Love Message -->
+            <div class="love-message">
+                Hot Waffle You 3000 🧇💕
+            </div>
+            
+            <div class="georgie-name">
+                💖 Georgie 💖
+            </div>
+            
+            <div class="roses">🌹💕🌹💕🌹</div>
+            
+            <p style="font-size: 1.5rem; color: #fff; margin-top: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                Happy Valentine's Day, My Love! 💝
+            </p>
+            <p style="font-size: 1.2rem; color: #fff; margin-top: 15px; opacity: 0.9;">
+                Forever & Always 💕
+            </p>
+        </div>
+        
+        <!-- Corner Characters -->
+        <div class="corner-characters">
+            <!-- Mini Bubu -->
+            <div class="bubu">
+                <div class="head">
+                    <div class="ear left"><div class="ear-inner"></div></div>
+                    <div class="ear right"><div class="ear-inner"></div></div>
+                    <div class="eye left"><div class="eye-white"></div></div>
+                    <div class="eye right"><div class="eye-white"></div></div>
+                    <div class="muzzle">
+                        <div class="nose"><div class="nose-shine"></div></div>
+                        <div class="mouth">
+                            <div class="mouth-line"></div>
+                            <div class="mouth-curve left"></div>
+                            <div class="mouth-curve right"></div>
+                        </div>
+                    </div>
+                    <div class="blush left"></div>
+                    <div class="blush right"></div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                    <div class="foot left"></div>
+                    <div class="foot right"></div>
+                </div>
+            </div>
+            
+            <span class="corner-heart">💕</span>
+            
+            <!-- Mini Dudu -->
+            <div class="dudu">
+                <div class="head">
+                    <div class="ear left"><div class="ear-inner"></div></div>
+                    <div class="ear right"><div class="ear-inner"></div></div>
+                    <div class="eye-patch left"></div>
+                    <div class="eye-patch right"></div>
+                    <div class="eye left"><div class="eye-white"></div></div>
+                    <div class="eye right"><div class="eye-white"></div></div>
+                    <div class="muzzle">
+                        <div class="nose"><div class="nose-shine"></div></div>
+                        <div class="mouth">
+                            <div class="mouth-line"></div>
+                            <div class="mouth-curve left"></div>
+                            <div class="mouth-curve right"></div>
+                        </div>
+                    </div>
+                    <div class="blush left"></div>
+                    <div class="blush right"></div>
+                </div>
+                <div class="body">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                    <div class="foot left"></div>
+                    <div class="foot right"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flower-rain" id="flowerRain"></div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const activity = document.getElementById('activity');
+        const loveHeart = document.getElementById('loveHeart');
+        const characters = document.getElementById('characters');
+        const progress = document.getElementById('progress');
+        const progressHearts = progress.querySelectorAll('.progress-heart');
+        const bubuItem = document.getElementById('bubuItem');
+        const duduItem = document.getElementById('duduItem');
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💕', '💗', '💖', '💝', '❤️', '💓', '🩷', '🧇'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        // Activities for each click
+        const activities = [
+            {
+                text: "Bubu blushes and gives you a rose! 🌹",
+                emoticon: "💗",
+                action: () => {
+                    bubuItem.textContent = "🌹";
+                    bubuItem.style.display = "block";
+                }
+            },
+            {
+                text: "Dudu jumps with excitement! 🎉",
+                emoticon: "💕",
+                action: () => {
+                    duduItem.textContent = "🎉";
+                    duduItem.style.display = "block";
+                    const dudu = document.getElementById('dudu');
+                    dudu.style.animation = "none";
+                    dudu.offsetHeight;
+                    dudu.style.animation = "duduBounce 0.3s ease 8";
+                }
+            },
+            {
+                text: "They share a warm, loving hug! 🤗",
+                emoticon: "🥰",
+                action: () => {
+                    characters.classList.add('hugging');
+                    bubuItem.style.display = "none";
+                    duduItem.style.display = "none";
+                }
+            },
+            {
+                text: "Bubu & Dudu shower you with kisses! 💋",
+                emoticon: "😘",
+                action: () => {
+                    characters.classList.remove('hugging');
+                    createKissHearts();
+                }
+            },
+            {
+                text: "🎊 CELEBRATION TIME! 🎊",
+                emoticon: "🎉",
+                action: () => {
+                    setTimeout(showCelebration, 500);
+                }
+            }
+        ];
+
+        // No button messages
+        const noMessages = [
+            "Bubu looks sad... Are you sure? 🥺",
+            "Dudu's eyes are watering... 😢",
+            "Please don't break their hearts! 💔",
+            "They made this just for you! 🥹",
+            "Just click Yes already! 😤💕",
+            "The Yes button is RIGHT THERE! 👆",
+            "Georgie please... 🥺💕"
+        ];
+
+        function enlargeYesButton() {
+            const currentSize = parseFloat(getComputedStyle(yesBtn).fontSize);
+            const currentPaddingV = parseFloat(getComputedStyle(yesBtn).paddingTop);
+            const currentPaddingH = parseFloat(getComputedStyle(yesBtn).paddingLeft);
+            
+            yesBtn.style.fontSize = (currentSize + 3) + 'px';
+            yesBtn.style.padding = `${currentPaddingV + 4}px ${currentPaddingH + 8}px`;
+        }
+
+        function handleNo() {
+            // Enlarge Yes button
+            enlargeYesButton();
+            
+            // Show sad message
+            if (noClickCount < noMessages.length) {
+                activity.textContent = noMessages[noClickCount];
+            } else {
+                activity.textContent = noMessages[noMessages.length - 1];
+            }
+            
+            // Move No button to random position
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const newX = Math.max(20, Math.random() * maxX);
+            const newY = Math.max(20, Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            noBtn.style.zIndex = '100';
+            
+            // Make No button smaller
+            const noSize = parseFloat(getComputedStyle(noBtn).fontSize);
+            if (noSize > 8) {
+                noBtn.style.fontSize = (noSize - 2) + 'px';
+            }
+            
+            noClickCount++;
+            
+            // After many tries, hide the No button
+            if (noClickCount > 8) {
+                noBtn.style.opacity = '0.3';
+                noBtn.textContent = "...";
+            }
+            if (noClickCount > 12) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function handleYes() {
+            if (clickCount < 5) {
+                // Enlarge Yes button
+                enlargeYesButton();
+
+                // Update activity and emoticon
+                const currentActivity = activities[clickCount];
+                activity.textContent = currentActivity.text;
+                loveHeart.textContent = currentActivity.emoticon;
+                
+                // Execute special action
+                currentActivity.action();
+
+                // Update progress hearts
+                progressHearts[clickCount].classList.add('active');
+
+                clickCount++;
+
+                // Update button text
+                const buttonTexts = [
+                    "Yes!! 💕", 
+                    "YES!!! 💖", 
+                    "YESSS!!!! 💝", 
+                    "YESSSS!!!!! 🥰", 
+                    "💕 FOREVER YES! 💕"
+                ];
+                if (clickCount < 5) {
+                    yesBtn.textContent = buttonTexts[clickCount];
+                } else {
+                    yesBtn.textContent = buttonTexts[4];
+                }
+            }
+        }
+
+        function createKissHearts() {
+            const kisses = ['💋', '💕', '💗', '💖', '😘', '🥰', '🧇'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('span');
+                    kiss.textContent = kisses[Math.floor(Math.random() * kisses.length)];
+                    kiss.style.position = 'fixed';
+                    kiss.style.left = (30 + Math.random() * 40) + '%';
+                    kiss.style.top = '50%';
+                    kiss.style.fontSize = (1.5 + Math.random()) + 'rem';
+                    kiss.style.pointerEvents = 'none';
+                    kiss.style.zIndex = '500';
+                    kiss.style.animation = 'floatUp 2s ease forwards';
+                    document.body.appendChild(kiss);
+                    setTimeout(() => kiss.remove(), 2000);
+                }, i * 80);
+            }
+        }
+
+        function showCelebration() {
+            const celebration = document.getElementById('celebration');
+            celebration.classList.add('show');
+            
+            // Create confetti
+            createConfetti();
+            
+            // Create flower rain
+            createFlowerRain();
+            
+            // More confetti waves
+            setTimeout(createConfetti, 1000);
+            setTimeout(createConfetti, 2000);
+            setTimeout(createConfetti, 3000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#ff6b9d', '#ffd700', '#ff4500', '#9400d3', '#00ff00', '#00bfff'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (5 + Math.random() * 10) + 'px';
+                    confetti.style.height = (5 + Math.random() * 10) + 'px';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '50%';
+                    }
+                    
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 25);
+            }
+        }
+
+        function createFlowerRain() {
+            const flowers = ['🌹', '🌷', '🌸', '💐', '🌺', '🪻', '🪷', '💮', '🌼', '🏵️', '🧇'];
+            const container = document.getElementById('flowerRain');
+            
+            function addFlowers() {
+                for (let i = 0; i < 8; i++) {
+                    const flower = document.createElement('span');
+                    flower.className = 'flower';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + '%';
+                    flower.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    flower.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+                    container.appendChild(flower);
+                    setTimeout(() => flower.remove(), 6000);
+                }
+            }
+            
+            // Initial burst
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('span');
+                    flower.className = 'flower';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + '%';
+                    flower.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    container.appendChild(flower);
+                    setTimeout(() => flower.remove(), 6000);
+                }, i * 80);
+            }
+            
+            // Continuous flowers
+            setInterval(addFlowers, 1500);
+        }
+    </script>
+</body>
+</html>
